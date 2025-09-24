@@ -54,6 +54,6 @@ class UpdateStatusUseCase
 
         $this->repository->save($task);
 
-        return new UpdateStatusResponse('Task Status updated');
+        return new UpdateStatusResponse('Статус задачи с id' . $task->getId() . ' обновлен на ' . $task->getStatus());
     }
 }

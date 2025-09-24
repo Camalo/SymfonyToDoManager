@@ -41,6 +41,6 @@ class UpdateTaskUseCase
 
         $this->repository->save($task);
 
-        return new UpdateTaskResponse('Task was updated');
+        return new UpdateTaskResponse('Задача с ' . $task->getId() . ' была успешно обновлена');
     }
 }

@@ -60,7 +60,7 @@ class RegisterUserController extends AbstractController
         }
 
         return new JsonResponse(
-            ['success' => $response->message],
+            ['message' => $response->message],
             status: Response::HTTP_OK
         );
     }
