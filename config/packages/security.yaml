@@ -1,0 +1,45 @@
+security:
+
+    # Определяем, откуда брать пользователей
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Domain\Entity\User
+                property: email
+
+    # Настройка паролей
+    password_hashers:
+        App\Domain\Entity\User:
+            algorithm: auto
+
+    firewalls:
+        # отключаем защиту для дев тулов
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        # отдельный firewall для логина
+        login:
+            pattern: ^/api/auth/login
+            stateless: true
+            
+
+        # основной API firewall
+        api:
+            pattern: ^/api
+            stateless: true
+            provider: app_user_provider
+            jwt: ~
+            json_login:
+                check_path: /api/auth/login
+                username_path: email
+                password_path: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+
+    access_control:
+        # открытые роуты
+        - { path: ^/api/auth/login, roles: PUBLIC_ACCESS }
+        - { path: ^/api/auth/register, roles: PUBLIC_ACCESS }
+        # всё остальное в API требует авторизации
+        - { path: ^/api, roles: ROLE_USER}

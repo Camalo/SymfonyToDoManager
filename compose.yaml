@@ -1,0 +1,87 @@
+services:
+  nginx:
+    build:
+      context: .
+      dockerfile: /docker/nginx/Dockerfile
+    image: symfony-task-manager/nginx
+    container_name: symfony-task-manager-webserver
+    ports:
+      - "80:80"
+    volumes:
+      - .:/data:delegated
+      - ./docker/nginx/hosts/app.local.conf:/etc/nginx/conf.d/app.local.conf:ro
+      - ./var/log/nginx:/var/log/nginx
+    restart: always
+
+  app:
+    build:
+      context: .
+      dockerfile: /docker/php/Dockerfile
+    image: symfony-task-manager/php 
+    container_name: symfony-task-manager-app
+    volumes:
+      - .:/data:delegated
+      - ~/.composer:/home/www-data/.composer:cached
+    env_file:
+      - .env
+      - .env.docker
+      - .env.test
+    depends_on:
+      - database
+      - redis
+    working_dir: /data
+    tty: true
+
+  ###> doctrine/doctrine-bundle ###
+  database:
+    image: postgres:${POSTGRES_VERSION:-16}-alpine
+    container_name: symfony-task-manager-database
+    env_file:
+      - .env.docker
+    ports:
+      - "5432"
+    volumes:
+      - database_data:/var/lib/postgresql/data:rw
+
+  database_test:
+    image: postgres:${POSTGRES_VERSION:-16}-alpine
+    container_name: symfony-task-manager-database-test
+    env_file:
+      - .env.test
+    ports:
+      - "5433"
+    volumes:
+      - database_test_data:/var/lib/postgresql/data:rw
+  ###< doctrine/doctrine-bundle ###
+
+  ###> symfony/mailer ###
+  mailer:
+    image: axllent/mailpit
+    ports:
+      - "1025"
+      - "8025"
+    environment:
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+  ###< symfony/mailer ###
+
+  redis:
+    image: redis:alpine
+    container_name: symfony-task-manager-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+  redis_test:
+    image: redis:alpine
+    container_name: symfony-task-manager-redis-test
+    ports:
+      - "6380:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  redis_data:
+  database_data:
+  database_test_data:

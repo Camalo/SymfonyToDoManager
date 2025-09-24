@@ -1,0 +1,4 @@
+parameters:
+
+services:
+  App\Domain\Factory\TaskFactoryInterface: '@App\Application\Factory\TestTaskFactory'

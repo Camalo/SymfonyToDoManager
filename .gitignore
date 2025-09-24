@@ -1,0 +1,26 @@
+# Env files
+.env
+.env.dev
+.env.docker
+.env.test
+
+# Docker
+
+# Packages & Symfony
+config/secrets/prod/prod.decrypt.private.php
+public/bundles/
+var/
+vendor/
+bin/
+
+# Php Unit
+.phpunit.result.cache
+.phpunit.cache/
+phpunit.xml
+phpunit.xml.bak
+
+# JWT
+/config/jwt/*.pem
+
+
+
