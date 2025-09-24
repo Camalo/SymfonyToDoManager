@@ -15,7 +15,7 @@ use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Throwable;
 
-// TODO::  requirements
+
 #[Route('/api/tasks/{id}/status ', name: 'update_status', methods: ['PATCH'], requirements: ['id' => '\d+'])]
 class UpdateStatusController extends AbstractController
 {
@@ -24,8 +24,6 @@ class UpdateStatusController extends AbstractController
     {
         $data = json_decode($request->getContent(), true) ?? [];
 
-        // TODO::  валидатор Symfony (Assert).
-        // TODO санитация 
         if ($data['statusCode'] === null) {
             return new JsonResponse(
                 data: ['error' => 'Required fields not submitted: statusCode'],

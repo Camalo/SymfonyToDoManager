@@ -47,6 +47,8 @@ class GetDetailResponse
             'dueDate' => $this->dueDate,
             'status' => $this->status,
             'priority' => $this->priority,
+            'ownerId' => $this->ownerId,
+            'ownerName' => $this->ownerName,
             'createdAt' => $this->createdAt,
             'updatedAt' => $this->updatedAt,
         ];
@@ -69,8 +71,8 @@ class GetDetailResponse
             dueDate: $data['dueDate'],
             status: $data['status'],
             priority: $data['priority'],
-            ownerId: null,
-            ownerName: '',
+            ownerId: $data['ownerId'],
+            ownerName: $data['ownerName'],
             createdAt: $data['createdAt'],
             updatedAt: $data['updatedAt']
         );

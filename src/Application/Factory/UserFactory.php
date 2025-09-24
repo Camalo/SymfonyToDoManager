@@ -41,9 +41,9 @@ class UserFactory implements UserFactoryInterface
             id: null,
             email: $email,
             name: new FullName(
-                $firstName,
-                $middleName,
-                $lastName
+                firstName: $firstName,
+                lastName: $lastName,
+                middleName: $middleName
             )
         );
 

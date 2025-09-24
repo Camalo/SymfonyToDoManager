@@ -13,7 +13,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Throwable;
 
-// Invokable controller
 #[Route('/api/auth/login', name: 'api_login', methods: ['POST'])]
 class LoginController extends AbstractController
 {
@@ -26,7 +25,7 @@ class LoginController extends AbstractController
         if ($data['email'] === null || $data['password'] === null) {
             return new JsonResponse(
                 data: ['error' => 'Required fields not submitted: email and/or password'],
-                status: Response::HTTP_UNAUTHORIZED
+                status: Response::HTTP_BAD_REQUEST
             );
         }
 
