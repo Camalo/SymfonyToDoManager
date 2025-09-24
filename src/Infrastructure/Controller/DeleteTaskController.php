@@ -39,7 +39,6 @@ class DeleteTaskController extends AbstractController
             );
         }
         return new JsonResponse(
-            data: $response->message,
             status: Response::HTTP_NO_CONTENT
         );
     }
